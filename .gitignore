@@ -1,2 +1,5 @@
+# Fichiers que Git ne doit pas suivre
+# node_modules : dépendances installées par "npm install", trop lourdes et recréables
 node_modules
+# fichier de log créé par npm en cas d'erreur
 npm-debug.log

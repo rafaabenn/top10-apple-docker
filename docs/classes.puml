@@ -1,0 +1,54 @@
+@startuml classes
+' ============================================================
+' Diagramme de classes du TP1 : Top 10 Apple Music
+' Il montre les deux classes du dossier providers/ et le lien
+' entre elles. (Les lignes qui commencent par ' sont des
+' commentaires : elles n'apparaissent pas dans l'image.)
+' ============================================================
+
+title Diagramme de classes - TP1 Top 10 Apple Music
+
+' ------------------------------------------------------------
+' AppleProvider (providers/AppleProvider.js)
+' Va chercher le Top 10 dans le flux JSON d'Apple et le garde
+' en cache pendant 10 minutes pour ne pas appeler Apple à
+' chaque requête.
+' Légende : "-" = usage interne à la classe, "+" = public
+' (appelé depuis l'extérieur, ici par server.js).
+' ------------------------------------------------------------
+class AppleProvider {
+  ' adresse du flux JSON d'Apple (Top 10 des chansons)
+  - url : string
+  ' durée de validité du cache en millisecondes (10 minutes)
+  - cacheDuree : number
+  ' dernière liste de chansons reçue (null au démarrage)
+  - cache : Song[]
+  ' moment (Date.now()) où le cache a été rempli
+  - cacheDate : number
+  ' renvoie le cache s'il est encore valide, sinon appelle
+  ' fetchTopSongs() ; en cas d'erreur, renvoie l'ancien cache
+  + getTopSongs() : Promise<Song[]>
+  ' télécharge le JSON d'Apple et le convertit en objets Song
+  - fetchTopSongs() : Promise<Song[]>
+}
+
+' ------------------------------------------------------------
+' Song (providers/song.js)
+' Simple objet de données : une chanson du classement.
+' ------------------------------------------------------------
+class Song {
+  ' position dans le classement (1 à 10)
+  + rank : number
+  ' titre de la chanson
+  + title : string
+  ' nom de l'artiste
+  + artist : string
+  ' URL de la pochette (image 100x100)
+  + image : string
+}
+
+' Relation de dépendance (flèche en pointillés) :
+' AppleProvider crée des objets Song dans fetchTopSongs(),
+' mais Song ne connaît pas AppleProvider.
+AppleProvider ..> Song : crée
+@enduml
