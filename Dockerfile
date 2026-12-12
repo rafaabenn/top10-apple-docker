@@ -12,6 +12,8 @@ RUN npm install --omit=dev
 COPY server.js ./
 COPY providers ./providers
 
+USER node
+
 # 5. Port utilisé par le serveur
 EXPOSE 3000
 

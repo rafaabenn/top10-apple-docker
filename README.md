@@ -20,26 +20,27 @@ L'application s'exécute dans **un seul conteneur Docker**.
 
 ## Structure du projet
 ```
-top10-apple/
+top10-apple-docker/
 ├── Dockerfile            Recette de construction de l'image Docker
 ├── .dockerignore         Fichiers à ne pas copier dans l'image
 ├── .gitignore            Fichiers à ne pas envoyer sur GitHub
 ├── package.json          Informations du projet et dépendances (Express)
 ├── server.js             Serveur Express : routes / et /api/songs
 ├── providers/
-│   ├── Provider.js       Classe abstraite : cache et gestion des erreurs
-│   ├── AppleProvider.js  Récupère le Top 10 depuis le flux JSON d'Apple
+│   ├── AppleProvider.js  Récupère le Top 10 depuis le flux JSON d'Apple (avec cache)
 │   └── Song.js           Modèle d'une chanson (rang, titre, artiste, image)
 └── docs/
     └── classes.puml      Diagramme de classes (PlantUML)
 ```
+
 ## Lancer le projet
+
 ### Prérequis
 - Docker Desktop installé et démarré
 
 ### 1. Récupérer le projet
 ```bash
-git clone https://github.com/VOTRE-PSEUDO/top10-apple-docker.git
+git clone https://github.com/rafaabenn/top10-apple-docker.git
 cd top10-apple-docker
 ```
 
@@ -62,6 +63,3 @@ docker run -d -p 3000:3000 --name top10 top10-apple
 docker logs top10      # messages du serveur (cache, erreurs…)
 docker rm -f top10     # arrêter et supprimer le conteneur
 ```
-## Utilisation
-- Page web : http://localhost:3000
-- Données JSON : http://localhost:3000/api/songs

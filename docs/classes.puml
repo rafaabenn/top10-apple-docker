@@ -33,7 +33,7 @@ class AppleProvider {
 }
 
 ' ------------------------------------------------------------
-' Song (providers/song.js)
+' Song (providers/Song.js)
 ' Simple objet de données : une chanson du classement.
 ' ------------------------------------------------------------
 class Song {

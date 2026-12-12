@@ -1,10 +1,10 @@
 {
   "name": "top10-apple",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Top 10 Apple Music dans un conteneur Docker (TP1 Virtualisation)",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
